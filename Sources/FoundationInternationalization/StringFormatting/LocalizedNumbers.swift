@@ -89,7 +89,9 @@ extension StringFormatting {
             }
         }
 
-        var result = flags.style.contains(.unsigned) ? format(UInt64(bitPattern: value)) : format(value)
+        // Arguments smaller than 64 bits are sign extended when they're read
+        let unsignedMask = UInt64.max >> (64 - Swift.min(flags.size.bytes, 8) * 8)
+        var result = flags.style.contains(.unsigned) ? format(UInt64(bitPattern: value) & unsignedMask) : format(value)
 
         // When the precision determined the zero padding, the width is applied afterwards with spaces
         if precision != nil, let width, result.utf16.count < width {

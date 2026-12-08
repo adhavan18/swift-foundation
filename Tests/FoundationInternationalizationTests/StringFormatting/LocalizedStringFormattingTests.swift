@@ -57,6 +57,14 @@ struct LocalizedStringFormattingTests {
         checkFormat("%.6d", Int32(1234), locale: "en_US", expectation: "001,234")
     }
 
+    @Test func unsignedIntegers() {
+        checkFormat("%u", UInt32(4_000_000_000), locale: "en_US", expectation: "4,000,000,000")
+        checkFormat("%u", UInt32.max, locale: "de_DE", expectation: "4.294.967.295")
+        checkFormat("%hu", UInt16.max, locale: "en_US", expectation: "65,535")
+        checkFormat("%hhu", UInt8.max, locale: "en_US", expectation: "255")
+        checkFormat("%llu", UInt64.max, locale: "en_US", expectation: "18,446,744,073,709,551,615")
+    }
+
     @Test func floatingPoint() {
         checkFormat("%f", 1234.5, locale: "en_US", expectation: "1,234.500000")
         checkFormat("%f", 1234.5, locale: "de_DE", expectation: "1.234,500000")
